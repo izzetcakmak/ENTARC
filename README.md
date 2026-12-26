@@ -86,6 +86,12 @@ ENTARC solves both problems:
 | **Faucet Integration** | Automated testnet wallet funding via Circle Faucet API |
 | **App Kit** | Full Onboard → Send → Swap → Bridge flow in 4 tabs |
 
+### Selling to other agents (x402)
+
+`POST /api/agent/trust-score` sells ENTARC's due-diligence step to any agent for $0.05 in USDC, on Arc or Base, over the [x402](https://developers.circle.com/x402-facilitators/x402) protocol. No account and no API key: an unpaid call returns `402` with the price, the agent signs a USDC authorization and retries. The payment is verified first and settled through Circle's Facilitator Service only after the score exists, so invalid input and failed analyses are never charged.
+
+The contract is published at `/openapi.json`. The endpoint answers `503` until `X402_PAY_TO` is set (see `.env.example`).
+
 ### Application Pages
 
 | Page | Route | Description |
